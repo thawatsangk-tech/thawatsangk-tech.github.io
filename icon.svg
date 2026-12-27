@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ตราสัญลักษณ์พอร์ทัล ครูธวัชชัย สังข์เทวฤทธิ์">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#143F2B" />
+      <stop offset="100%" stop-color="#0B2619" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8DE8C" />
+      <stop offset="55%" stop-color="#DFAA35" />
+      <stop offset="100%" stop-color="#B98218" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)" />
+  <rect x="10" y="10" width="108" height="108" rx="23" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-opacity="0.72" />
+  <!-- Open Academic Book Base -->
+  <path d="M28 84c11-4 23-3 36 4 13-7 25-8 36-4V48c-11-4-23-3-36 4-13-7-25-8-36-4v36z" fill="none" stroke="url(#gold)" stroke-width="4.5" stroke-linejoin="round" />
+  <path d="M64 52v36" stroke="url(#gold)" stroke-width="4" stroke-linecap="round" />
+  <!-- Rising Thai Knowledge Flame / Botanical Leaf -->
+  <path d="M64 22c7 8 10 15 6 22-4 5-10 5-12 0-4-7-1-14 6-22z" fill="url(#gold)" />
+  <path d="M36 96c9-2.5 18-1.5 28 3 10-4.5 19-5.5 28-3" fill="none" stroke="#F8DE8C" stroke-width="3" stroke-linecap="round" stroke-opacity="0.85" />
+</svg>
