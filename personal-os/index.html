@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0C2C1D" />
+  <title>ระบบจัดการตัวเอง (Personal Management OS) | ครูธวัชชัย สังข์เทวฤทธิ์</title>
+  <meta name="description" content="ระบบจัดการตัวเองครบวงจร กิจวัตร ตารางงาน บัญชีรายรับ-รายจ่าย ทรัพย์สิน หนี้สิน ลูกหนี้ และแดชบอร์ดวิเคราะห์ความมั่งคั่งสุทธิ" />
+  <link rel="icon" type="image/svg+xml" href="../icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --forest-950: #0C2C1D;
+      --forest-800: #1C4F37;
+      --forest-700: #286749;
+      --forest-50: #F2F9F5;
+      --brass-500: #D69415;
+      --brass-300: #F7D577;
+      --canvas: #FAF8F3;
+      --ink: #162D23;
+    }
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: 'Sarabun', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4, h5, h6, .nav-link, .btn, .kpi-label {
+      font-family: 'Prompt', 'Sarabun', sans-serif;
+    }
+    .os-topbar {
+      background: linear-gradient(135deg, var(--forest-950) 0%, var(--forest-800) 100%);
+      color: #fff;
+      border-bottom: 3px solid var(--brass-500);
+      padding: 16px 0;
+    }
+    .back-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--brass-300);
+      text-decoration: none;
+      font-family: 'Prompt', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 213, 119, 0.38);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .back-portal-link:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+    .kpi-card {
+      border: 1px solid #DCE6DF;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 4px 16px -6px rgba(12, 44, 29, 0.08);
+    }
+    .card {
+      border: 1px solid #DCE6DF;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px -6px rgba(12, 44, 29, 0.06);
+    }
+    .nav-pills .nav-link {
+      color: var(--forest-800);
+      background: #fff;
+      border: 1px solid #D3E0D7;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-pills .nav-link.active {
+      background-color: var(--forest-950);
+      border-color: var(--forest-950);
+      color: #fff;
+    }
+    .btn-forest {
+      background-color: var(--forest-800);
+      border-color: var(--forest-800);
+      color: #fff;
+    }
+    .btn-forest:hover {
+      background-color: var(--forest-950);
+      border-color: var(--forest-950);
+      color: #fff;
+    }
+    .storage-banner {
+      background: var(--forest-50);
+      border: 1px solid #C6DFD0;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      color: var(--forest-950);
+    }
+  </style>
+</head>
+<body>
+  <header class="os-topbar">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <div class="mb-1">
+          <a class="back-portal-link" href="https://thawatsangk-tech.github.io/">← กลับพอร์ทัลหลัก ครูธวัชชัย</a>
+        </div>
+        <h1 class="h4 mb-0 fw-bold">ระบบจัดการตัวเอง (Personal Management OS)</h1>
+        <small style="color: rgba(255,255,255,0.82);">กิจวัตร • การเงิน • ทรัพย์สิน • หนี้สิน • ลูกหนี้ • วิเคราะห์ความมั่งคั่งสุทธิ</small>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <button type="button" class="btn btn-sm btn-outline-light" onclick="exportBackupJson()">ส่งออก JSON</button>
+        <label class="btn btn-sm btn-outline-light mb-0" style="cursor:pointer;">
+          นำเข้า JSON <input type="file" accept="application/json" hidden onchange="importBackupJson(event)" />
+        </label>
+        <button type="button" class="btn btn-sm btn-warning fw-semibold" onclick="clearToBlankData()">เริ่มข้อมูลใหม่</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-4">
+    <div class="storage-banner mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span id="storageModeNote">โหมดบันทึกส่วนตัวในเบราว์เซอร์ (LocalStorage) — ข้อมูลเก็บเฉพาะในอุปกรณ์ของคุณ ไม่ส่งขึ้นเซิร์ฟเวอร์สาธารณะ</span>
+      <button type="button" class="btn btn-sm btn-link text-success p-0 fw-semibold text-decoration-none" onclick="resetSampleData()">โหลดข้อมูลตัวอย่าง</button>
+    </div>
+
+    <ul class="nav nav-pills mb-4 gap-2" id="mainTabs">
+      <li class="nav-item"><button class="nav-link active" data-tab="dashboard" onclick="switchTab('dashboard', this)">ภาพรวม (Dashboard)</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="routines" onclick="switchTab('routines', this)">กิจวัตร &amp; ตารางงาน</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="finance" onclick="switchTab('finance', this)">รายรับ - รายจ่าย</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="assetsDebts" onclick="switchTab('assetsDebts', this)">ทรัพย์สิน &amp; หนี้สิน</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="loans" onclick="switchTab('loans', this)">ลูกหนี้ (ให้ยืม)</button></li>
+    </ul>
+
+    <!-- Dashboard -->
+    <section id="tab-dashboard" class="tab-pane">
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="card kpi-card p-3">
+            <div class="text-muted small kpi-label">ความมั่งคั่งสุทธิ (บาท)</div>
+            <div class="fs-5 fw-bold text-success mt-1" id="kpi-networth">0.00</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card kpi-card p-3">
+            <div class="text-muted small kpi-label">คงเหลือเดือนนี้ (บาท)</div>
+            <div class="fs-5 fw-bold text-primary mt-1" id="kpi-balance">0.00</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card kpi-card p-3">
+            <div class="text-muted small kpi-label">หนี้สินคงเหลือ (บาท)</div>
+            <div class="fs-5 fw-bold text-danger mt-1" id="kpi-debts">0.00</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card kpi-card p-3">
+            <div class="text-muted small kpi-label">ลูกหนี้คงค้าง (บาท)</div>
+            <div class="fs-5 fw-bold text-warning-emphasis mt-1" id="kpi-loans">0.00</div>
+          </div>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-7">
+          <div class="card p-3 h-100">
+            <h6 class="fw-bold mb-3">แนวโน้มรายรับ vs รายจ่าย (6 เดือนล่าสุด)</h6>
+            <canvas id="trendChart" height="150"></canvas>
+          </div>
+        </div>
+        <div class="col-md-5">
+          <div class="card p-3 h-100">
+            <h6 class="fw-bold mb-3">สัดส่วนรายจ่ายตามหมวดหมู่</h6>
+            <canvas id="catChart" height="150"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Routines & Tasks -->
+    <section id="tab-routines" class="tab-pane d-none">
+      <div class="card p-3 mb-3">
+        <h6 class="fw-bold mb-3">เพิ่มกิจวัตร / ตารางงาน</h6>
+        <form class="row g-2" onsubmit="submitTask(event)">
+          <div class="col-6 col-md-2"><select id="tsk-type" class="form-select"><option>กิจวัตร</option><option>งานสอน/ราชการ</option><option>ส่วนตัว</option></select></div>
+          <div class="col-6 col-md-2"><select id="tsk-priority" class="form-select"><option>สูง</option><option selected>ปกติ</option><option>ทั่วไป</option></select></div>
+          <div class="col-12 col-md-4"><input id="tsk-title" class="form-control" placeholder="ระบุรายการกิจวัตรหรือสิ่งที่ต้องทำ" required /></div>
+          <div class="col-6 col-md-2"><input id="tsk-schedule" class="form-control" placeholder="รายวัน / วันที่" value="รายวัน" /></div>
+          <div class="col-6 col-md-2 d-flex gap-1">
+            <input id="tsk-time" class="form-control" placeholder="07:30" />
+            <button class="btn btn-forest px-3">เพิ่ม</button>
+          </div>
+        </form>
+      </div>
+      <div class="card p-3">
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead><tr><th>สำเร็จ</th><th>ประเภท</th><th>รายการ</th><th>ความถี่/วันที่</th><th>เวลา</th><th>ความสำคัญ</th><th></th></tr></thead>
+            <tbody id="tbl-tasks"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Finance -->
+    <section id="tab-finance" class="tab-pane d-none">
+      <div class="card p-3 mb-3">
+        <h6 class="fw-bold mb-3">บันทึกรายรับ - รายจ่าย</h6>
+        <form class="row g-2" onsubmit="submitTx(event)">
+          <div class="col-6 col-md-2"><input type="date" id="tx-date" class="form-control" required /></div>
+          <div class="col-6 col-md-2"><select id="tx-type" class="form-select"><option>จ่าย</option><option>รับ</option></select></div>
+          <div class="col-6 col-md-2"><input id="tx-cat" class="form-control" placeholder="หมวดหมู่" value="อาหาร/ทั่วไป" /></div>
+          <div class="col-6 col-md-3"><input id="tx-item" class="form-control" placeholder="รายละเอียดรายการ" required /></div>
+          <div class="col-8 col-md-2"><input type="number" step="0.01" id="tx-amount" class="form-control" placeholder="จำนวนเงิน" required /></div>
+          <div class="col-4 col-md-1"><button class="btn btn-success w-100">บันทึก</button></div>
+        </form>
+      </div>
+      <div class="card p-3">
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead><tr><th>วันที่</th><th>ประเภท</th><th>หมวดหมู่</th><th>รายการ</th><th class="text-end">จำนวนเงิน</th><th></th></tr></thead>
+            <tbody id="tbl-tx"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assets & Debts -->
+    <section id="tab-assetsDebts" class="tab-pane d-none">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card p-3 mb-3">
+            <h6 class="fw-bold">เพิ่มทรัพย์สิน</h6>
+            <form class="row g-2" onsubmit="submitAsset(event)">
+              <div class="col-md-6"><input id="ast-name" class="form-control" placeholder="ชื่อทรัพย์สิน" required /></div>
+              <div class="col-md-6"><input id="ast-type" class="form-control" placeholder="ประเภท" value="เงินออม/ที่ดิน/สวน" /></div>
+              <div class="col-md-6"><input type="number" step="0.01" id="ast-buy" class="form-control" placeholder="มูลค่าต้นทุน" /></div>
+              <div class="col-md-6"><input type="number" step="0.01" id="ast-cur" class="form-control" placeholder="มูลค่าปัจจุบัน" required /></div>
+              <div class="col-12"><button class="btn btn-forest btn-sm">บันทึกทรัพย์สิน</button></div>
+            </form>
+          </div>
+          <div class="card p-3">
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead><tr><th>ทรัพย์สิน</th><th>ประเภท</th><th class="text-end">มูลค่าปัจจุบัน</th><th></th></tr></thead>
+                <tbody id="tbl-assets"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card p-3 mb-3">
+            <h6 class="fw-bold">เพิ่มหนี้สิน</h6>
+            <form class="row g-2" onsubmit="submitDebt(event)">
+              <div class="col-md-6"><input id="dbt-creditor" class="form-control" placeholder="เจ้าหนี้/รายการ" required /></div>
+              <div class="col-md-6"><input type="number" step="0.01" id="dbt-bal" class="form-control" placeholder="ยอดคงเหลือ" required /></div>
+              <div class="col-md-6"><input type="number" step="0.01" id="dbt-pay" class="form-control" placeholder="ค่างวด/เดือน" /></div>
+              <div class="col-md-6"><input type="date" id="dbt-due" class="form-control" /></div>
+              <div class="col-12"><button class="btn btn-danger btn-sm">บันทึกหนี้สิน</button></div>
+            </form>
+          </div>
+          <div class="card p-3">
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead><tr><th>รหัส</th><th>เจ้าหนี้</th><th class="text-end">คงเหลือ</th><th></th></tr></thead>
+                <tbody id="tbl-debts"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loans Given -->
+    <section id="tab-loans" class="tab-pane d-none">
+      <div class="card p-3 mb-3">
+        <h6 class="fw-bold mb-2">บันทึกรายการให้กู้ยืม</h6>
+        <form class="row g-2" onsubmit="submitLoan(event)">
+          <div class="col-md-3"><input id="ln-friend" class="form-control" placeholder="ชื่อผู้ยืม" required /></div>
+          <div class="col-md-2"><input type="number" step="0.01" id="ln-amt" class="form-control" placeholder="ยอดเงิน" required /></div>
+          <div class="col-md-2"><input type="date" id="ln-due" class="form-control" /></div>
+          <div class="col-md-3"><input id="ln-note" class="form-control" placeholder="หมายเหตุ" /></div>
+          <div class="col-md-2"><button class="btn btn-warning w-100 fw-semibold">บันทึก</button></div>
+        </form>
+      </div>
+      <div class="card p-3 mb-3">
+        <h6 class="fw-bold mb-2">บันทึกรับชำระคืน / ตัดยอดหนี้</h6>
+        <form class="row g-2" onsubmit="submitPayment(event)">
+          <div class="col-md-3"><select id="pay-type" class="form-select"><option value="เพื่อนคืน">รับชำระคืนจากลูกหนี้</option><option value="จ่ายหนี้เรา">จ่ายชำระหนี้สินเรา</option></select></div>
+          <div class="col-md-2"><input id="pay-ref" class="form-control" placeholder="รหัส LN-001 / DBT-001" required /></div>
+          <div class="col-md-2"><input type="number" step="0.01" id="pay-amt" class="form-control" placeholder="จำนวนเงิน" required /></div>
+          <div class="col-md-3"><input id="pay-note" class="form-control" placeholder="หมายเหตุ" /></div>
+          <div class="col-md-2"><button class="btn btn-dark w-100">ตัดยอด</button></div>
+        </form>
+      </div>
+      <div class="card p-3">
+        <div class="table-responsive">
+          <table class="table table-sm align-middle mb-0">
+            <thead><tr><th>รหัส</th><th>ชื่อผู้ยืม</th><th class="text-end">ยอดตั้งต้น</th><th class="text-end">คืนแล้ว</th><th class="text-end">คงเหลือ</th><th>สถานะ</th></tr></thead>
+            <tbody id="tbl-loans"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'personal_os_local_v1';
+    const HAS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+    let trendChart, catChart;
+
+    const fmt = n => Number(n || 0).toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    function getTodayIso() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+
+    function buildSampleRawData() {
+      const ym = getTodayIso().slice(0, 7);
+      return {
+        tasks: [
+          { id: 1, status: 'เสร็จแล้ว', type: 'กิจวัตร', title: 'ตรวจแปลงสวนและบันทึกงานประจำวัน', schedule: 'รายวัน', time: '06:30', priority: 'สูง' },
+          { id: 2, status: 'รอดำเนินการ', type: 'งานสอน/ราชการ', title: 'ตรวจคะแนนข้อเขียนรายวิชา ว32182 ม.5', schedule: 'รายสัปดาห์', time: '13:30', priority: 'สูง' },
+          { id: 3, status: 'รอดำเนินการ', type: 'ส่วนตัว', title: 'ทบทวนบทเรียนและสรุปแผนการเงินประจำเดือน', schedule: 'รายวัน', time: '20:00', priority: 'ปกติ' }
+        ],
+        transactions: [
+          { id: 1, date: ym + '-01', type: 'รับ', category: 'เงินเดือน/วิชาชีพ', item: 'รายรับประจำเดือน (ตัวอย่าง)', amount: 42000 },
+          { id: 2, date: ym + '-05', type: 'รับ', category: 'เกษตร/รายได้เสริม', item: 'รายได้เสริมสวนเกษตร (ตัวอย่าง)', amount: 12500 },
+          { id: 3, date: ym + '-06', type: 'จ่าย', category: 'ปัจจัยการเกษตร', item: 'ปุ๋ยและชีวภัณฑ์ดูแลสวน', amount: 4800 },
+          { id: 4, date: ym + '-10', type: 'จ่าย', category: 'อาหาร/ครอบครัว', item: 'ค่าใช้จ่ายในครัวเรือน', amount: 9500 },
+          { id: 5, date: ym + '-15', type: 'จ่าย', category: 'สาธารณูปโภค', item: 'ค่าไฟฟ้า อินเทอร์เน็ต และเดินทาง', amount: 3600 }
+        ],
+        assets: [
+          { id: 1, name: 'เงินฝากออมทรัพย์สำรองฉุกเฉิน (ตัวอย่าง)', type: 'เงินฝาก', buyValue: 150000, currentValue: 155000 },
+          { id: 2, name: 'แปลงเกษตรและระบบน้ำอัจฉริยะ (ตัวอย่าง)', type: 'ที่ดิน/สวน', buyValue: 450000, currentValue: 520000 }
+        ],
+        debts: [
+          { id: 'DBT-001', creditor: 'สินเชื่อสวัสดิการ (ตัวอย่าง)', balance: 85000, monthlyPay: 4500, dueDate: ym + '-28' }
+        ],
+        loansGiven: [
+          { id: 'LN-001', friend: 'ลูกหนี้ตัวอย่าง A', amount: 10000, paid: 4000, remaining: 6000, status: 'กำลังผ่อนคืน' }
+        ]
+      };
+    }
+
+    function loadLocalRaw() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      const seed = buildSampleRawData();
+      saveLocalRaw(seed);
+      return seed;
+    }
+
+    function saveLocalRaw(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function computeStateFromRaw(raw) {
+      const ym = getTodayIso().slice(0, 7);
+      const totalAssets = (raw.assets || []).reduce((s, a) => s + Number(a.currentValue || 0), 0);
+      const totalDebts = (raw.debts || []).reduce((s, d) => s + Number(d.balance || 0), 0);
+      const totalLoansGiven = (raw.loansGiven || []).reduce((s, l) => s + Number(l.remaining || 0), 0);
+
+      let monthIncome = 0;
+      let monthExpense = 0;
+      const categoryExpense = {};
+      const byMonth = {};
+
+      (raw.transactions || []).forEach(tx => {
+        const m = String(tx.date || '').slice(0, 7) || ym;
+        if (!byMonth[m]) byMonth[m] = { income: 0, expense: 0 };
+        const amt = Number(tx.amount || 0);
+        if (tx.type === 'รับ') {
+          byMonth[m].income += amt;
+          if (m === ym) monthIncome += amt;
+        } else {
+          byMonth[m].expense += amt;
+          if (m === ym) monthExpense += amt;
+          const cat = tx.category || 'ทั่วไป';
+          categoryExpense[cat] = (categoryExpense[cat] || 0) + amt;
+        }
+      });
+
+      const months = Object.keys(byMonth).sort().slice(-6);
+      const trend = (months.length ? months : [ym]).map(m => ({
+        month: m,
+        income: byMonth[m] ? byMonth[m].income : 0,
+        expense: byMonth[m] ? byMonth[m].expense : 0
+      }));
+
+      return {
+        dashboard: {
+          netWorth: totalAssets + totalLoansGiven - totalDebts,
+          monthBalance: monthIncome - monthExpense,
+          totalDebts: totalDebts,
+          totalLoansGiven: totalLoansGiven,
+          trend: trend,
+          categoryExpense: categoryExpense
+        },
+        tasks: (raw.tasks || []).map((t, idx) => Object.assign({}, t, { rowIndex: idx })),
+        transactions: (raw.transactions || []).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))),
+        assets: raw.assets || [],
+        debts: raw.debts || [],
+        loansGiven: raw.loansGiven || []
+      };
+    }
+
+    function switchTab(name, el) {
+      document.querySelectorAll('#mainTabs .nav-link').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('.tab-pane').forEach(s => s.classList.add('d-none'));
+      document.getElementById('tab-' + name).classList.remove('d-none');
+    }
+
+    function loadState() {
+      const txDate = document.getElementById('tx-date');
+      if (txDate && !txDate.value) txDate.value = getTodayIso();
+      if (HAS_GAS) {
+        document.getElementById('storageModeNote').textContent = 'เชื่อมต่อฐานข้อมูล Google Sheets (Cloud Mode)';
+        google.script.run.withSuccessHandler(renderAll).getAllState();
+      } else {
+        renderAll(computeStateFromRaw(loadLocalRaw()));
+      }
+    }
+
+    function renderAll(state) {
+      const d = state.dashboard;
+      document.getElementById('kpi-networth').textContent = fmt(d.netWorth);
+      document.getElementById('kpi-balance').textContent = fmt(d.monthBalance);
+      document.getElementById('kpi-debts').textContent = fmt(d.totalDebts);
+      document.getElementById('kpi-loans').textContent = fmt(d.totalLoansGiven);
+
+      renderCharts(d);
+
+      document.getElementById('tbl-tasks').innerHTML = state.tasks.map((t, i) => `
+        <tr>
+          <td><input type="checkbox" class="form-check-input" ${t.status === 'เสร็จแล้ว' ? 'checked' : ''} onchange="toggleTask(${t.rowIndex != null ? t.rowIndex : i}, this.checked)" /></td>
+          <td><span class="badge bg-light text-dark border">${esc(t.type)}</span></td>
+          <td class="${t.status === 'เสร็จแล้ว' ? 'text-decoration-line-through text-muted' : 'fw-medium'}">${esc(t.title)}</td>
+          <td>${esc(t.schedule)}</td>
+          <td>${esc(t.time || '-')}</td>
+          <td>${esc(t.priority || 'ปกติ')}</td>
+          <td class="text-end">${!HAS_GAS ? `<button class="btn btn-sm text-danger py-0" onclick="deleteLocalItem('tasks', ${i})">✕</button>` : ''}</td>
+        </tr>`).join('') || '<tr><td colspan="7" class="text-center text-muted py-3">ยังไม่มีรายการกิจวัตร</td></tr>';
+
+      document.getElementById('tbl-tx').innerHTML = state.transactions.slice(0, 40).map((x, i) => `
+        <tr>
+          <td>${esc(x.date)}</td>
+          <td><span class="badge ${x.type === 'รับ' ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'}">${esc(x.type)}</span></td>
+          <td>${esc(x.category)}</td>
+          <td>${esc(x.item)}</td>
+          <td class="text-end fw-semibold ${x.type === 'รับ' ? 'text-success' : 'text-danger'}">${x.type === 'รับ' ? '+' : '-'}${fmt(x.amount)}</td>
+          <td class="text-end">${!HAS_GAS ? `<button class="btn btn-sm text-danger py-0" onclick="deleteTxById(${Number(x.id || 0)})">✕</button>` : ''}</td>
+        </tr>`).join('') || '<tr><td colspan="6" class="text-center text-muted py-3">ยังไม่มีรายการรายรับ-รายจ่าย</td></tr>';
+
+      document.getElementById('tbl-assets').innerHTML = state.assets.map((a, i) => `
+        <tr>
+          <td>${esc(a.name)}</td>
+          <td>${esc(a.type)}</td>
+          <td class="text-end fw-semibold text-success">${fmt(a.currentValue)}</td>
+          <td class="text-end">${!HAS_GAS ? `<button class="btn btn-sm text-danger py-0" onclick="deleteLocalItem('assets', ${i})">✕</button>` : ''}</td>
+        </tr>`).join('') || '<tr><td colspan="4" class="text-center text-muted py-3">ยังไม่มีรายการทรัพย์สิน</td></tr>';
+
+      document.getElementById('tbl-debts').innerHTML = state.debts.map((b, i) => `
+        <tr>
+          <td><code>${esc(b.id)}</code></td>
+          <td>${esc(b.creditor)}</td>
+          <td class="text-end fw-semibold text-danger">${fmt(b.balance)}</td>
+          <td class="text-end">${!HAS_GAS ? `<button class="btn btn-sm text-danger py-0" onclick="deleteLocalItem('debts', ${i})">✕</button>` : ''}</td>
+        </tr>`).join('') || '<tr><td colspan="4" class="text-center text-muted py-3">ไม่มีรายการหนี้สิน</td></tr>';
+
+      document.getElementById('tbl-loans').innerHTML = state.loansGiven.map(l => `
+        <tr>
+          <td><code>${esc(l.id)}</code></td>
+          <td>${esc(l.friend)}</td>
+          <td class="text-end">${fmt(l.amount)}</td>
+          <td class="text-end text-success">${fmt(l.paid)}</td>
+          <td class="text-end fw-semibold">${fmt(l.remaining)}</td>
+          <td><span class="badge ${Number(l.remaining) <= 0 ? 'bg-success' : 'bg-warning text-dark'}">${esc(l.status)}</span></td>
+        </tr>`).join('') || '<tr><td colspan="6" class="text-center text-muted py-3">ไม่มีรายการลูกหนี้</td></tr>';
+    }
+
+    function renderCharts(d) {
+      const tCtx = document.getElementById('trendChart');
+      if (trendChart) trendChart.destroy();
+      trendChart = new Chart(tCtx, {
+        type: 'bar',
+        data: {
+          labels: d.trend.map(x => x.month),
+          datasets: [
+            { label: 'รายรับ', data: d.trend.map(x => x.income), backgroundColor: '#1C4F37', borderRadius: 6 },
+            { label: 'รายจ่าย', data: d.trend.map(x => x.expense), backgroundColor: '#D69415', borderRadius: 6 }
+          ]
+        }
+      });
+
+      const cCtx = document.getElementById('catChart');
+      if (catChart) catChart.destroy();
+      const cats = Object.keys(d.categoryExpense);
+      catChart = new Chart(cCtx, {
+        type: 'doughnut',
+        data: {
+          labels: cats.length ? cats : ['ยังไม่มีรายจ่าย'],
+          datasets: [{
+            data: cats.length ? cats.map(k => d.categoryExpense[k]) : [1],
+            backgroundColor: ['#1C4F37', '#D69415', '#2D6A4F', '#812232', '#3B82F6', '#6B7280']
+          }]
+        }
+      });
+    }
+
+    function submitTask(e) {
+      e.preventDefault();
+      const payload = {
+        id: Date.now(),
+        status: 'รอดำเนินการ',
+        type: document.getElementById('tsk-type').value,
+        priority: document.getElementById('tsk-priority').value,
+        title: document.getElementById('tsk-title').value,
+        schedule: document.getElementById('tsk-schedule').value,
+        time: document.getElementById('tsk-time').value
+      };
+      if (HAS_GAS) {
+        google.script.run.withSuccessHandler(loadState).addTask(payload);
+      } else {
+        const raw = loadLocalRaw();
+        raw.tasks.unshift(payload);
+        saveLocalRaw(raw);
+        loadState();
+      }
+      e.target.reset();
+      document.getElementById('tsk-schedule').value = 'รายวัน';
+    }
+
+    function toggleTask(rowIndex, checked) {
+      const status = checked ? 'เสร็จแล้ว' : 'รอดำเนินการ';
+      if (HAS_GAS) {
+        google.script.run.withSuccessHandler(loadState).toggleTaskStatus(rowIndex, status);
+      } else {
+        const raw = loadLocalRaw();
+        if (raw.tasks[rowIndex]) raw.tasks[rowIndex].status = status;
+        saveLocalRaw(raw);
+        loadState();
+      }
+    }
+
+    function submitTx(e) {
+      e.preventDefault();
+      const payload = {
+        id: Date.now(),
+        date: document.getElementById('tx-date').value,
+        type: document.getElementById('tx-type').value,
+        category: document.getElementById('tx-cat').value,
+        item: document.getElementById('tx-item').value,
+        amount: Number(document.getElementById('tx-amount').value || 0)
+      };
+      if (HAS_GAS) {
+        google.script.run.withSuccessHandler(loadState).addTransaction(payload);
+      } else {
+        const raw = loadLocalRaw();
+        raw.transactions.unshift(payload);
+        saveLocalRaw(raw);
+        loadState();
+      }
+      e.target.reset();
+      document.getElementById('tx-date').value = getTodayIso();
+      document.getElementById('tx-cat').value = 'อาหาร/ทั่วไป';
+    }
+
+    function submitAsset(e) {
+      e.preventDefault();
+      const payload = {
+        id: Date.now(),
+        name: document.getElementById('ast-name').value,
+        type: document.getElementById('ast-type').value,
+        buyValue: Number(document.getElementById('ast-buy').value || 0),
+        currentValue: Number(document.getElementById('ast-cur').value || 0)
+      };
+      if (HAS_GAS) {
+        google.script.run.withSuccessHandler(loadState).addAsset(payload);
+      } else {
+        const raw = loadLocalRaw();
+        raw.assets.push(payload);
+        saveLocalRaw(raw);
+        loadState();
+      }
+      e.target.reset();
+    }
+
+    function submitDebt(e) {
+      e.preventDefault();
+      const raw = loadLocalRaw();
+      const nextNo = String((raw.debts || []).length + 1).padStart(3, '0');
+      const payload = {
+        id: 'DBT-' + nextNo,
+        creditor: document.getElementById('dbt-creditor').value,
+        principal: Number(document.getElementById('dbt-bal').value || 0),
+        balance: Number(document.getElementById('dbt-bal').value || 0),
+        monthlyPay: Number(document.getElementById('dbt-pay').value || 0),
+        dueDate: document.getElementById('dbt-due').value
+      };
+      if (HAS_GAS) {
+        google.script.run.withSuccessHandler(loadState).addDebt(payload);
+      } else {
+        raw.debts.push(payload);
+        saveLocalRaw(raw);
+        loadState();
+      }
+      e.target.reset();
+    }
+
+    function submitLoan(e) {
+      e.preventDefault();
+      const raw = loadLocalRaw();
+      const nextNo = String((raw.loansGiven || []).length + 1).padStart(3, '0');
+      const amt = Number(document.getElementById('ln-amt').value || 0);
+      const payload = {
+        id: 'LN-' + nextNo,
+        friend: document.getElementById('ln-friend').value,
+        amount: amt,
+        paid: 0,
+        remaining: amt,
+        dueDate: document.getElementById('ln-due').value,
+        note: document.getElementById('ln-note').value,
+        status: 'ยังไม่คืน'
+      };
+      if (HAS_GAS) {
+        google.script.run.withSuccessHandler(loadState).addLoanGiven(payload);
+      } else {
+        raw.loansGiven.push(payload);
+        saveLocalRaw(raw);
+        loadState();
+      }
+      e.target.reset();
+    }
+
+    function submitPayment(e) {
+      e.preventDefault();
+      const type = document.getElementById('pay-type').value;
+      const refId = document.getElementById('pay-ref').value.trim().toUpperCase();
+      const amt = Number(document.getElementById('pay-amt').value || 0);
+      const note = document.getElementById('pay-note').value;
+      if (HAS_GAS) {
+        google.script.run.withSuccessHandler(loadState).recordPayment({ type, refId, amount: amt, note });
+      } else {
+        const raw = loadLocalRaw();
+        if (type === 'เพื่อนคืน') {
+          const ln = (raw.loansGiven || []).find(x => String(x.id).toUpperCase() === refId);
+          if (ln) {
+            ln.paid = Number(ln.paid || 0) + amt;
+            ln.remaining = Math.max(0, Number(ln.amount || 0) - ln.paid);
+            ln.status = ln.remaining <= 0 ? 'คืนครบแล้ว' : 'กำลังผ่อนคืน';
+          }
+        } else {
+          const db = (raw.debts || []).find(x => String(x.id).toUpperCase() === refId);
+          if (db) {
+            db.balance = Math.max(0, Number(db.balance || 0) - amt);
+          }
+        }
+        saveLocalRaw(raw);
+        loadState();
+      }
+      e.target.reset();
+    }
+
+    function deleteLocalItem(collection, idx) {
+      const raw = loadLocalRaw();
+      if (Array.isArray(raw[collection])) {
+        raw[collection].splice(idx, 1);
+        saveLocalRaw(raw);
+        loadState();
+      }
+    }
+
+    function deleteTxById(id) {
+      const raw = loadLocalRaw();
+      raw.transactions = (raw.transactions || []).filter(t => Number(t.id) !== Number(id));
+      saveLocalRaw(raw);
+      loadState();
+    }
+
+    function clearToBlankData() {
+      saveLocalRaw({ tasks: [], transactions: [], assets: [], debts: [], loansGiven: [] });
+      loadState();
+    }
+
+    function resetSampleData() {
+      saveLocalRaw(buildSampleRawData());
+      loadState();
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(loadLocalRaw(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'personal-os-backup-' + getTodayIso() + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJson(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && typeof parsed === 'object') {
+            saveLocalRaw(parsed);
+            loadState();
+          }
+        } catch (e) {}
+      };
+      reader.readAsText(file);
+    }
+
+    window.addEventListener('DOMContentLoaded', loadState);
+  </script>
+</body>
+</html>
