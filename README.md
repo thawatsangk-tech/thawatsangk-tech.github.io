@@ -6,7 +6,7 @@
 
 | ลำดับ | โฟลเดอร์ย่อย | ชื่อระบบเว็บแอปพลิเคชัน | โฟลเดอร์ต้นทางใน My Drive | ลิงก์เปิดใช้งาน |
 | :---: | :--- | :--- | :--- | :--- |
-| **1** | `/w32182-app/` | ระบบห้องเรียนออนไลน์และวัดประเมินผล รายวิชา ว32182 / ว21282 | `05_ระบบสอบออนไลน์_GoogleAppsScript` | https://thawatsangk-tech.github.io/w32182-app/ |
+| **1** | `/cms/` | ระบบจัดการการเรียนรู้ลักษณะคล้ายกับ Google Classroom | `05_ระบบสอบออนไลน์_GoogleAppsScript` | https://thawatsangk-tech.github.io/cms/ |
 | **2** | `/scout-bsw-app/` | ระบบสารสนเทศกิจกรรมลูกเสือ–เนตรนารี สามัญรุ่นใหญ่ | `ลูกเสือ / Scout_Photos_2026` | https://thawatsangk-tech.github.io/scout-bsw-app/ |
 | **3** | `/stou-exam/` | ศูนย์ซ้อมสอบจำลอง 3 ชุดวิชา & คำนวณแผนเรียนจบ 2–2.5 ปี (มสธ. 2/2569) | `มสธ / คู่มือและสรุปเรียน_2-2569` | https://thawatsangk-tech.github.io/stou-exam/ |
 | **4** | `/bsw-egp/` | ระบบบริหารงบประมาณ พัสดุ จัดซื้อจัดจ้าง และทรัพย์สิน (BSW-EGP + คู่มือ) | `2569 / school-egp-cms` | https://thawatsangk-tech.github.io/bsw-egp/ |

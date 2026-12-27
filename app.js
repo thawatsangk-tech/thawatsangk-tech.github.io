@@ -9,7 +9,7 @@
 
   const GITHUB_OWNER = 'thawatsangk-tech';
   const ROOT_DOMAIN_URL = 'https://thawatsangk-tech.github.io/';
-  const CACHE_KEY = 'thawatsangk_pages_repos_v2';
+  const CACHE_KEY = 'thawatsangk_pages_repos_v3';
   const VIEW_MODE_KEY = 'thawatsangk_portal_view_mode_v1';
   const CACHE_TTL_MS = 15 * 60 * 1000;
 
@@ -40,28 +40,29 @@
    */
   const CURATED_PROJECTS = [
     {
-      slug: 'w32182-app',
-      shortName: 'ห้องเรียน ว32182',
-      folderPath: '/w32182-app/',
+      slug: 'cms',
+      legacyAliases: ['w32182-app'],
+      shortName: 'จัดการเรียนรู้ CMS',
+      folderPath: '/cms/',
       driveSource: '05_ระบบสอบออนไลน์_GoogleAppsScript',
-      url: ROOT_DOMAIN_URL + 'w32182-app/',
-      title: 'ระบบห้องเรียนออนไลน์และวัดประเมินผล รายวิชา ว32182 / ว21282',
-      subtitle: 'การออกแบบและเทคโนโลยี • โรงเรียนบางสวรรค์วิทยาคม',
+      url: ROOT_DOMAIN_URL + 'cms/',
+      title: 'ระบบจัดการการเรียนรู้ลักษณะคล้ายกับ Google Classroom',
+      subtitle: 'ระบบจัดการเรียนรู้และวัดประเมินผลออนไลน์ (CMS) • โรงเรียนบางสวรรค์วิทยาคม',
       category: 'learning',
       categoryLabel: 'ห้องเรียน & สอบออนไลน์',
       theme: 'theme-emerald',
       iconKey: 'classroom',
       description:
-        'ระบบจัดการเรียนการสอนออนไลน์ (LMS) และคลังข้อสอบอัตโนมัติ รองรับโหมดทดลองสอบเพื่อฝึกซ้อมและโหมดสอบจริง ตรวจข้อสอบปรนัย-เขียนตอบอัตโนมัติพร้อมระบบครูผู้สอนยืนยันคะแนน (Teacher Studio)',
+        'ระบบจัดการการเรียนรู้และชั้นเรียนออนไลน์ลักษณะคล้ายกับ Google Classroom รองรับหลายรายวิชา (ว32182 / ว21282) บทเรียน-ใบงาน คลังข้อสอบอัตโนมัติ (ทดลองสอบ & สอบจริง) ตรวจข้อเขียนอัตโนมัติพร้อมระบบครูผู้สอนยืนยันคะแนน (Teacher Studio)',
       features: [
-        'รองรับรายวิชา ว32182 & ว21282',
-        'ทดลองสอบ & สอบจริง 2 ครั้ง',
-        'ตรวจข้อเขียนอัตโนมัติ + ครูยืนยัน',
+        'จัดการชั้นเรียนคล้าย Google Classroom',
+        'บทเรียน ใบงาน & สลับได้หลายวิชา',
+        'ทดลองสอบ & สอบจริงตรวจอัตโนมัติ',
         'โหมดครูผู้สอน (Teacher Studio)'
       ],
       quickRoutes: [],
-      updatedAt: '2026-12-24T04:19:06Z',
-      keywords: 'ว32182 ว21282 w32182 การออกแบบและเทคโนโลยี ห้องเรียนออนไลน์ ข้อสอบ คะแนน โรงเรียนบางสวรรค์วิทยาคม'
+      updatedAt: '2026-12-27T04:00:00Z',
+      keywords: 'cms google classroom ระบบจัดการการเรียนรู้ ห้องเรียนออนไลน์ ว32182 ว21282 การออกแบบและเทคโนโลยี ข้อสอบ คะแนน โรงเรียนบางสวรรค์วิทยาคม'
     },
     {
       slug: 'scout-bsw-app',
@@ -612,6 +613,9 @@
     const bySlug = {};
     STATE.projects.forEach(function (p) {
       bySlug[p.slug.toLowerCase()] = p;
+      (p.legacyAliases || []).forEach(function (alias) {
+        bySlug[String(alias).toLowerCase()] = p;
+      });
     });
 
     let changed = false;
