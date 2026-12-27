@@ -35,7 +35,7 @@
   };
 
   /**
-   * ฐานข้อมูลระบบเว็บแอปพลิเคชันทั้ง 8 โฟลเดอร์ภายใต้ https://thawatsangk-tech.github.io/
+   * ฐานข้อมูลระบบเว็บแอปพลิเคชันทั้ง 9 โฟลเดอร์ภายใต้ https://thawatsangk-tech.github.io/
    * (รวบรวมจากทั้ง GitHub Pages Repositories และโปรเจกต์เว็บแอปทั้งหมดใน Google Drive)
    */
   const CURATED_PROJECTS = [
@@ -111,6 +111,25 @@
       quickRoutes: [],
       updatedAt: '2026-12-10T02:35:06Z',
       keywords: 'มสธ stou ซ้อมสอบ นิเทศศาสตร์ 10151 15231 15232 ข้อสอบจำลอง แผนเรียน'
+    },
+    {
+      slug: 'stou-webapp',
+      shortName: 'เว็บแอป มสธ.',
+      folderPath: '/stou-webapp/',
+      driveSource: 'มสธ / WebApp (Google Apps Script)',
+      url: ROOT_DOMAIN_URL + 'stou-webapp/',
+      title: 'เว็บแอปการเรียน มสธ. (นิเทศศาสตร์)',
+      subtitle: 'ระบบสนับสนุนการเรียน มสธ. • เชื่อมต่อ Google Apps Script',
+      category: 'learning',
+      categoryLabel: 'การเรียนรู้ มสธ.',
+      theme: 'theme-emerald',
+      iconKey: 'university',
+      description:
+        'หน้าเปิดใช้งานเว็บแอประบบสนับสนุนการเรียน มสธ. ที่ทำงานบน Google Apps Script โดยหน้านี้เก็บเฉพาะลิงก์สาธารณะ ไม่มีโค้ดหรือข้อมูลส่วนบุคคลบน GitHub',
+      features: ['เปิดผ่านพอร์ทัลได้ทันที', 'ข้อมูลเก็บใน Google Sheets ส่วนตัว', 'มีปุ่มเปิดแบบเต็มจอ', 'รองรับมือถือ'],
+      quickRoutes: [],
+      updatedAt: '2026-12-27T18:00:00Z',
+      keywords: 'มสธ stou webapp นิเทศศาสตร์ apps script เว็บแอป'
     },
     {
       slug: 'bsw-egp',

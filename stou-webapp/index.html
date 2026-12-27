@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>เว็บแอปการเรียน มสธ. | ครูธวัชชัย สังข์เทวฤทธิ์</title>
+  <meta name="description" content="เว็บแอประบบสนับสนุนการเรียน มสธ. (นิเทศศาสตร์) เปิดผ่านพอร์ทัล thawatsangk-tech.github.io">
+  <meta name="theme-color" content="#0C2C1D">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #FAF8F3; font-family: 'Sarabun', system-ui, sans-serif; overflow: hidden; }
+    .frame-wrap { position: relative; width: 100%; height: 100dvh; }
+    iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+    .loader { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; color: #1B4332; background: #FAF8F3; transition: opacity .28s; }
+    .loader.hidden { opacity: 0; pointer-events: none; }
+    .spinner { width: 34px; height: 34px; border: 3.5px solid #D8EDE0; border-top-color: #1B4332; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .btn { display: inline-flex; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; border: 1px solid #C8DDD0; background: #fff; color: #1B4332; }
+    .btn.primary { background: #D4A017; color: #0C2C1D; border-color: #D4A017; }
+    .btn.hidden { display: none; }
+    .pill { position: fixed; left: 12px; bottom: 78px; z-index: 20; display: inline-flex; align-items: center; gap: 6px; background: rgba(12,44,29,.92); border: 1px solid rgba(247,213,119,.45); border-radius: 999px; padding: 5px 9px 5px 12px; font-size: 12px; }
+    .pill a { color: #F7D577; text-decoration: none; font-weight: 600; }
+    .pill button { border: 0; background: rgba(255,255,255,.14); color: #fff; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; padding: 0; }
+    @media (min-width: 900px) { .pill { left: 16px; bottom: 16px; } }
+    @media print { .pill { display: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="frame-wrap">
+    <div id="loader" class="loader">
+      <div class="spinner"></div>
+      <div><strong>กำลังเปิดเว็บแอปการเรียน มสธ....</strong></div>
+      <div class="actions">
+        <a id="fallback" class="btn primary hidden" target="_blank" rel="noopener" href="#">↗ เปิดแบบเต็มจอ</a>
+        <a class="btn" href="https://thawatsangk-tech.github.io/">← พอร์ทัลหลัก</a>
+      </div>
+    </div>
+    <iframe id="gasFrame" title="เว็บแอปการเรียน มสธ." allow="clipboard-write; web-share"></iframe>
+  </main>
+  <div id="pill" class="pill" role="navigation" aria-label="กลับพอร์ทัลหลัก">
+    <a href="https://thawatsangk-tech.github.io/">← พอร์ทัลหลัก</a>
+    <button type="button" aria-label="ซ่อนปุ่มนี้" title="ซ่อนปุ่มนี้" onclick="document.getElementById('pill').style.display='none'">✕</button>
+  </div>
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbyPmkSWWTdmDkl7bXPF4eWXt5YgnKt87vlgiG6ajMmeaSmNSuLP4OCJMba09iRLqY6o/exec';
+    const loader = document.getElementById('loader');
+    const fb = document.getElementById('fallback');
+    const frame = document.getElementById('gasFrame');
+    fb.href = GAS_URL;
+    let loaded = false;
+    frame.addEventListener('load', function () { loaded = true; loader.classList.add('hidden'); });
+    setTimeout(function () { if (!loaded) fb.classList.remove('hidden'); }, 4500);
+    setTimeout(function () { loader.classList.add('hidden'); }, 9000);
+    frame.src = GAS_URL;
+  </script>
+</body>
+</html>
