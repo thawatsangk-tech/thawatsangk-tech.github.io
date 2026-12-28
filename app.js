@@ -202,10 +202,10 @@
         'คำนวณวันตัดผล มกษ. 3-2567'
       ],
       quickRoutes: [
+        { label: 'จำลองปุ๋ย-น้ำ-อายุต้น', url: ROOT_DOMAIN_URL + 'durian-app/simulator.html' },
         { label: 'ดูใบใส่ปุ๋ย & คู่มือ', url: ROOT_DOMAIN_URL + 'durian-app/?page=knowledge' },
         { label: 'คลังโรค-แมลง', url: ROOT_DOMAIN_URL + 'durian-app/?page=pests' },
-        { label: 'คำนวณวันตัดผล', url: ROOT_DOMAIN_URL + 'durian-app/?page=harvest' },
-        { label: 'บันทึกงานสวน', url: ROOT_DOMAIN_URL + 'durian-app/?page=logs' }
+        { label: 'คำนวณวันตัดผล', url: ROOT_DOMAIN_URL + 'durian-app/?page=harvest' }
       ],
       updatedAt: '2026-12-26T03:12:00Z',
       keywords: 'ทุเรียน durian เกษตร ปุ๋ย ดูใบใส่ปุ๋ย โรคทุเรียน หมอนทอง มกษ'
