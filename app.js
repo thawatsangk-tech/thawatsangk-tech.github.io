@@ -35,10 +35,37 @@
   };
 
   /**
-   * ฐานข้อมูลระบบเว็บแอปพลิเคชันทั้ง 9 โฟลเดอร์ภายใต้ https://thawatsangk-tech.github.io/
+   * ฐานข้อมูลระบบเว็บแอปพลิเคชันทั้ง 10 โฟลเดอร์ภายใต้ https://thawatsangk-tech.github.io/
    * (รวบรวมจากทั้ง GitHub Pages Repositories และโปรเจกต์เว็บแอปทั้งหมดใน Google Drive)
    */
   const CURATED_PROJECTS = [
+    {
+      slug: 'dpa-k3',
+      shortName: 'เลื่อน ค.ศ.3 (DPA)',
+      folderPath: '/dpa-k3/',
+      driveSource: 'ทำเลื่อน คศ3 / DPA_คศ3_Assistant',
+      url: ROOT_DOMAIN_URL + 'dpa-k3/',
+      title: 'ศูนย์ปฏิบัติการเลื่อนวิทยฐานะ ค.ศ.3 (DPA) • ว32182',
+      subtitle: 'แผน 60 นาที • 60 ตัวชี้วัดย่อย • สถิติ 36 คน • GAS • โรงเรียนบางสวรรค์วิทยาคม',
+      category: 'learning',
+      categoryLabel: 'วิทยฐานะ & การสอน',
+      theme: 'theme-emerald',
+      iconKey: 'classroom',
+      description:
+        'ศูนย์รวมพิมพ์เขียวระบบประเมิน DPA วิทยฐานะครูชำนาญการพิเศษ (ค.ศ.3) รายวิชา การออกแบบและเทคโนโลยี 2 (ว32182) ชั้น ม.5/2 (36 คน) ครบ 12 ตัวชี้วัด 60 ตัวชี้วัดย่อย นาฬิกาจับเวลาคิวสอน 60 นาที เครื่องคำนวณสถิติและบันทึกหลังสอน 2.1+2.2 จำลองคะแนน PA 4/ส และเชื่อม GAS DPA_คศ3_Assistant',
+      features: [
+        'ตารางวิเคราะห์ครบ 60 ตัวชี้วัดย่อย',
+        'นาฬิกาคิวสอน 60 นาที & 8 กลุ่ม ม.5/2',
+        'คำนวณสถิติ 36 คน & บันทึกหลังสอน',
+        'จำลอง PA 4/ส Cap Rule & เช็ก 5 Red Flags'
+      ],
+      quickRoutes: [
+        { label: 'คลังไฟล์ทำเลื่อน คศ3 (Drive)', url: 'https://drive.google.com/drive/folders/1b2FhK7ih3QrRZP0v2WiCdXPxY40SrHjl' },
+        { label: 'เปิด GAS: DPA_คศ3_Assistant', url: 'https://script.google.com/d/1aJZj1Ufy1rkb3K1QU5GPNIqblRFJM3RZyG7dxp4UkZgvrY2FmaIZrneG/edit?usp=drivesdk' }
+      ],
+      updatedAt: '2026-12-31T11:55:00Z',
+      keywords: 'dpa คศ3 วิทยฐานะ ชำนาญการพิเศษ ว32182 การออกแบบและเทคโนโลยี ม.5/2 60 ตัวชี้วัดย่อย gas บางสวรรค์วิทยาคม'
+    },
     {
       slug: 'cms',
       legacyAliases: ['w32182-app'],
